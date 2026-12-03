@@ -1,0 +1,3211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1117">
+<title>VIBE CODING 2026 — Курс по созданию IT-продуктов с ИИ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-main: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-glass: rgba(22, 27, 34, 0.72);
+    --bg-card: rgba(22, 27, 34, 0.85);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.25);
+    --text-primary: #f0f6fc;
+    --text-secondary: #8b949e;
+    --text-muted: #6e7681;
+    --accent: #ffffff;
+    --accent-dim: #c9d1d9;
+    --success: #3fb950;
+    --danger: #f85149;
+    --sidebar-width: 320px;
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.light-theme {
+    --bg-main: #f6f8fa;
+    --bg-secondary: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.88);
+    --bg-card: rgba(255, 255, 255, 0.92);
+    --border-glass: rgba(0, 0, 0, 0.09);
+    --border-hover: rgba(0, 0, 0, 0.3);
+    --text-primary: #1f2328;
+    --text-secondary: #57606a;
+    --text-muted: #8b949e;
+    --accent: #000000;
+    --accent-dim: #4a5158;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
+::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+body.light-theme ::-webkit-scrollbar-thumb { background: #c9d1d9; }
+
+@supports (scrollbar-width: thin) {
+    * { scrollbar-width: thin; scrollbar-color: #30363d transparent; }
+    body.light-theme * { scrollbar-color: #c9d1d9 transparent; }
+}
+
+/* ========== AUTH SCREEN ========== */
+.auth-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-main);
+    padding: 20px;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    overflow-y: auto;
+}
+.auth-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.auth-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 18px;
+    padding: 36px 30px;
+    max-width: 440px;
+    width: 100%;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: authFade 0.5s ease;
+    margin: auto;
+}
+
+@keyframes authFade {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.auth-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.auth-badge {
+    background: var(--text-primary);
+    color: var(--bg-main);
+    font-size: 0.7rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 800;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    margin-bottom: 28px;
+}
+
+.auth-step { display: none; }
+.auth-step.active { display: block; animation: authFade 0.35s ease; }
+
+.auth-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-glass);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.94rem;
+    outline: none;
+    transition: var(--transition);
+    margin-bottom: 16px;
+}
+.auth-input:focus {
+    border-color: var(--border-hover);
+    box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.12);
+}
+.auth-input::placeholder { color: var(--text-muted); }
+
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--text-primary);
+    color: var(--bg-main);
+    font-weight: 700;
+    font-size: 0.94rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: var(--transition);
+}
+.auth-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+.auth-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.auth-btn.danger { background: #da3633; color: #fff; }
+.auth-btn.danger:hover { background: #b62324; }
+
+.auth-error {
+    color: var(--danger);
+    font-size: 0.82rem;
+    margin-bottom: 12px;
+    min-height: 1.2em;
+    text-align: center;
+}
+
+.auth-step-info {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 16px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ========== PROFILE ========== */
+.profile-widget {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+.profile-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    color: var(--bg-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+}
+.profile-avatar.dev {
+    background: linear-gradient(135deg, #f0f6fc, #8b949e);
+    color: #0d1117;
+}
+.profile-info { flex: 1; min-width: 0; }
+.profile-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.profile-status {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.profile-status::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+    display: inline-block;
+}
+.profile-logout {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 6px;
+    border-radius: 6px;
+    transition: var(--transition);
+    flex-shrink: 0;
+    line-height: 1;
+}
+.profile-logout:hover {
+    color: var(--text-primary);
+    background: rgba(128, 128, 128, 0.15);
+}
+
+/* ========== APP ========== */
+.app-container { display: flex; min-height: 100vh; }
+
+.mobile-header {
+    display: none;
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 64px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-glass);
+    z-index: 1000;
+    padding: 0 20px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+}
+
+.brand-badge {
+    background: var(--text-primary);
+    color: var(--bg-main);
+    font-size: 0.7rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 800;
+}
+.brand-badge.dev {
+    background: linear-gradient(135deg, #f0f6fc, #8b949e);
+    color: #0d1117;
+}
+
+.burger-btn {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-right: 1px solid var(--border-glass);
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+    padding: 22px 20px 16px;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.sidebar-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.theme-toggle {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+.theme-toggle:hover { border-color: var(--border-hover); }
+
+.continue-btn {
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--text-primary);
+    color: var(--bg-main);
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    margin-bottom: 14px;
+    transition: var(--transition);
+    font-family: inherit;
+}
+.continue-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.progress-widget {
+    background: var(--bg-secondary);
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-glass);
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.progress-percent {
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: rgba(128, 128, 128, 0.25);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--text-primary);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+}
+
+.nav-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-item {
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.nav-item:hover:not(.locked) {
+    background: rgba(128, 128, 128, 0.08);
+    border-color: var(--border-glass);
+}
+
+.nav-item.active {
+    background: rgba(128, 128, 128, 0.12);
+    border-color: var(--border-hover);
+}
+
+.nav-item.locked { opacity: 0.35; cursor: not-allowed; filter: grayscale(1); }
+.nav-item.locked:hover { background: transparent; border-color: transparent; }
+
+.nav-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    min-width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: rgba(128, 128, 128, 0.2);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    transition: var(--transition);
+}
+
+.nav-item.active .nav-num,
+.nav-item.completed .nav-num {
+    background: var(--text-primary);
+    color: var(--bg-main);
+}
+
+.nav-title {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    transition: var(--transition);
+}
+
+.nav-item.active .nav-title,
+.nav-item:hover:not(.locked) .nav-title { color: var(--text-primary); }
+
+.sidebar-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-glass);
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.cert-sidebar-btn {
+    display: none;
+    width: calc(100% - 40px);
+    margin: 0 20px 12px;
+    padding: 10px 14px;
+    background: transparent;
+    border: 1px solid var(--text-primary);
+    color: var(--text-primary);
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: var(--transition);
+}
+.cert-sidebar-btn:hover { background: var(--text-primary); color: var(--bg-main); }
+.cert-sidebar-btn.visible { display: block; }
+
+.reset-btn {
+    background: none; border: none;
+    color: var(--text-secondary);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.74rem;
+    font-family: inherit;
+}
+.reset-btn:hover { color: var(--text-primary); }
+
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 40px 48px 100px;
+    max-width: 1020px;
+}
+
+.lesson-container { animation: fadeIn 0.35s ease; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.lesson-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(128, 128, 128, 0.15);
+    color: var(--text-primary);
+    border: 1px solid var(--border-glass);
+}
+
+h1.lesson-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 22px;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+.timer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(128, 128, 128, 0.15);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-glass);
+    margin-bottom: 18px;
+}
+
+.article-body h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 36px 0 14px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-glass);
+    padding-bottom: 10px;
+}
+
+.article-body h3 {
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin: 22px 0 10px;
+    color: var(--text-primary);
+}
+
+.article-body p {
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.article-body ul, .article-body ol {
+    margin: 0 0 20px 22px;
+    color: var(--text-secondary);
+}
+
+.article-body li { margin-bottom: 10px; }
+.article-body strong { color: var(--text-primary); font-weight: 600; }
+.article-body code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.86em;
+    background: rgba(128, 128, 128, 0.18);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--text-primary);
+}
+
+.glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 22px 0;
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+.glass-card.highlight { border-left: 3px solid var(--text-primary); }
+.glass-card.warning { border-left: 3px solid var(--text-muted); }
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 20px 0 28px;
+}
+
+.tool-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 18px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.06), transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+body.light-theme .tool-card::before {
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0,0,0,0.05), transparent 50%);
+}
+.tool-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+.tool-card:hover::before { opacity: 1; }
+
+.tool-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.tool-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+}
+.tool-role {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(128, 128, 128, 0.18);
+    color: var(--text-secondary);
+}
+.tool-card p { font-size: 0.9rem; margin-bottom: 0; color: var(--text-secondary); }
+
+.pipeline { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+.pipeline-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    padding: 16px 20px;
+    border-radius: 12px;
+    transition: var(--transition);
+}
+.pipeline-step:hover { border-color: var(--border-hover); }
+.step-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(128, 128, 128, 0.18);
+    color: var(--text-primary);
+    border: 1px solid var(--border-glass);
+    white-space: nowrap;
+}
+
+.video-placeholder {
+    background: var(--bg-card);
+    border: 1px dashed var(--border-glass);
+    border-radius: 12px;
+    padding: 40px 20px;
+    margin: 20px 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.84rem;
+}
+.video-placeholder .play-icon {
+    font-size: 2.2rem;
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+}
+
+.prompt-box {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    margin: 22px 0;
+    overflow: hidden;
+}
+.prompt-header {
+    background: rgba(128, 128, 128, 0.08);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-glass);
+    gap: 10px;
+}
+.prompt-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.copy-btn {
+    background: transparent;
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+.copy-btn:hover { background: var(--text-primary); color: var(--bg-main); }
+.copy-btn.copied { background: var(--text-primary); color: var(--bg-main); }
+.prompt-content {
+    padding: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.prompt-collapse {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    padding: 8px 16px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: underline;
+    width: 100%;
+    text-align: left;
+}
+
+.quiz-block {
+    margin: 32px 0;
+    padding: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
+}
+.quiz-block h3 {
+    font-size: 1.05rem;
+    margin-bottom: 18px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.quiz-question {
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-glass);
+}
+.quiz-question:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+.quiz-q-text {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    font-size: 0.94rem;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-option {
+    padding: 10px 14px;
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    background: transparent;
+    text-align: left;
+    font-family: inherit;
+}
+.quiz-option:hover:not(.disabled) { border-color: var(--border-hover); color: var(--text-primary); }
+.quiz-option.correct {
+    border-color: var(--text-primary);
+    background: rgba(128, 128, 128, 0.15);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+.quiz-option.wrong { border-color: var(--text-muted); opacity: 0.6; text-decoration: line-through; }
+.quiz-option.disabled { cursor: not-allowed; }
+
+.homework-block {
+    margin: 28px 0;
+    padding: 22px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-left: 3px solid var(--text-primary);
+    border-radius: 12px;
+}
+.homework-block h3 { margin-bottom: 12px; font-size: 1.05rem; color: var(--text-primary); }
+.homework-block p { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 0; }
+
+.lesson-actions {
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-glass);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.btn-nav {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+.btn-nav:hover:not(:disabled) { border-color: var(--border-hover); }
+.btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+.btn-complete {
+    background: var(--text-primary);
+    border: none;
+    color: var(--bg-main);
+    padding: 13px 26px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+.btn-complete:hover { opacity: 0.85; transform: translateY(-1px); }
+.btn-complete.completed { opacity: 0.6; }
+.btn-complete:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+.cert-button {
+    background: transparent;
+    border: 1px solid var(--text-primary);
+    color: var(--text-primary);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 18px;
+    font-family: inherit;
+}
+.cert-button:hover:not(:disabled) { background: var(--text-primary); color: var(--bg-main); }
+.cert-button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.sticky-complete {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    padding: 12px 16px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border-glass);
+    z-index: 900;
+}
+.sticky-complete button {
+    width: 100%;
+    padding: 13px;
+    background: var(--text-primary);
+    color: var(--bg-main);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: inherit;
+}
+.sticky-complete button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.scroll-top-btn {
+    display: none;
+    position: fixed;
+    bottom: 86px; right: 18px;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    color: var(--bg-main);
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 800;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+.scroll-top-btn:hover { transform: translateY(-2px); opacity: 0.85; }
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 998;
+    backdrop-filter: blur(4px);
+}
+.overlay.open { display: block; }
+
+.toast-container {
+    position: fixed;
+    bottom: 96px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+    width: min(92vw, 420px);
+}
+.toast {
+    background: var(--bg-card);
+    border: 1px solid var(--border-hover);
+    color: var(--text-primary);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: auto;
+    backdrop-filter: blur(10px);
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.toast-success { border-left: 3px solid var(--success); }
+.toast.toast-danger { border-left: 3px solid var(--danger); }
+
+.modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(6px);
+    z-index: 3000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-hover);
+    border-radius: 14px;
+    padding: 26px 24px;
+    max-width: 420px;
+    width: 100%;
+}
+.modal-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--text-primary); }
+.modal-card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px; }
+.modal-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border-glass);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.92rem;
+    margin-bottom: 16px;
+    outline: none;
+}
+.modal-input:focus { border-color: var(--border-hover); }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.modal-btn {
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: var(--transition);
+    border: 1px solid var(--border-glass);
+    background: transparent;
+    color: var(--text-primary);
+}
+.modal-btn:hover { border-color: var(--border-hover); }
+.modal-btn.primary { background: var(--text-primary); color: var(--bg-main); border-color: transparent; }
+.modal-btn.primary:hover { opacity: 0.85; }
+.modal-btn.danger { background: var(--danger); color: #fff; border-color: transparent; }
+
+/* ========== DEV PANEL ========== */
+.dev-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: var(--bg-main);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+.dev-panel.open { display: flex; }
+
+.dev-topbar {
+    height: 64px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-glass);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    flex-shrink: 0;
+}
+.dev-topbar-left { display: flex; align-items: center; gap: 12px; }
+.dev-topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.dev-btn {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: var(--transition);
+}
+.dev-btn:hover { border-color: var(--border-hover); }
+.dev-btn.danger { border-color: rgba(248,81,73,0.4); color: var(--danger); }
+.dev-btn.danger:hover { background: rgba(248,81,73,0.12); }
+
+.dev-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.dev-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+.dev-sub {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+.dev-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+}
+.dev-stat {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 18px;
+}
+.dev-stat-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+}
+.dev-stat-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.1;
+}
+
+.dev-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+}
+.dev-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.dev-section h2 span.count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(128,128,128,0.18);
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.dev-empty {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    padding: 30px 10px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.dev-table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border-glass);
+}
+.dev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    min-width: 640px;
+}
+.dev-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: rgba(128,128,128,0.1);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--border-glass);
+    white-space: nowrap;
+}
+.dev-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    vertical-align: top;
+}
+.dev-table tr:last-child td { border-bottom: none; }
+.dev-table tr:hover td { background: rgba(128,128,128,0.05); }
+.dev-table .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+.dev-table .muted { color: var(--text-secondary); }
+.dev-table .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(128,128,128,0.18);
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+.dev-table .badge.ok { background: rgba(63,185,80,0.18); color: #3fb950; }
+.dev-table .badge.warn { background: rgba(210,153,34,0.18); color: #d29922; }
+.dev-table .badge.danger { background: rgba(248,81,73,0.18); color: #f85149; }
+
+.dev-filter-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.dev-filter-row input,
+.dev-filter-row select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-glass);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.84rem;
+    outline: none;
+    flex: 1;
+    min-width: 140px;
+}
+.dev-filter-row input:focus,
+.dev-filter-row select:focus { border-color: var(--border-hover); }
+
+.dev-log-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 14px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-glass);
+    font-size: 0.84rem;
+    align-items: start;
+}
+.dev-log-row:last-child { border-bottom: none; }
+.dev-log-row:hover { background: rgba(128,128,128,0.05); }
+.dev-log-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+}
+.dev-log-body { color: var(--text-primary); }
+.dev-log-action {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+.dev-log-detail {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin-top: 2px;
+    word-break: break-word;
+}
+.dev-log-type {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    font-weight: 700;
+    vertical-align: middle;
+}
+.type-auth { background: rgba(88,166,255,0.18); color: #58a6ff; }
+.type-lesson { background: rgba(63,185,80,0.18); color: #3fb950; }
+.type-progress { background: rgba(210,153,34,0.18); color: #d29922; }
+.type-cert { background: rgba(163,113,247,0.18); color: #a371f7; }
+.type-system { background: rgba(248,81,73,0.18); color: #f85149; }
+
+@media (max-width: 1024px) {
+    .main-content { padding: 40px 32px 100px; max-width: 100%; }
+}
+
+@media (max-width: 900px) {
+    .mobile-header { display: flex; }
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main-content { margin-left: 0; padding: 84px 18px 120px; max-width: 100%; }
+    h1.lesson-title { font-size: 1.5rem; line-height: 1.3; }
+    .article-body h2 { font-size: 1.2rem; }
+    .article-body h3 { font-size: 1.02rem; }
+    .article-body p, .article-body li { font-size: 0.94rem; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .pipeline-step { flex-direction: column; gap: 8px; }
+    .glass-card { padding: 16px 15px; }
+    .lesson-actions { display: none; }
+    .sticky-complete { display: block; }
+    .scroll-top-btn { display: flex; }
+    .prompt-content { font-size: 0.76rem; padding: 14px; max-height: 130px; overflow: hidden; position: relative; }
+    .prompt-content.expanded { max-height: none; }
+    .prompt-collapse { display: block; }
+    .lesson-meta { gap: 6px; }
+    .tag { font-size: 0.66rem; padding: 3px 8px; }
+    .quiz-block { padding: 18px 15px; }
+    .homework-block { padding: 18px 15px; }
+    .video-placeholder { padding: 28px 14px; }
+    .step-badge { align-self: flex-start; }
+    .auth-card { padding: 28px 22px; }
+    .dev-log-row { grid-template-columns: 1fr; gap: 4px; }
+}
+
+@media (max-width: 400px) {
+    .main-content { padding: 78px 12px 120px; }
+    h1.lesson-title { font-size: 1.28rem; }
+    .brand-logo { font-size: 1rem; }
+    .brand-badge { font-size: 0.64rem; }
+    .prompt-header { flex-direction: column; align-items: stretch; gap: 8px; }
+    .copy-btn { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== AUTH SCREEN ========== -->
+<div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <span>VIBE.CODE</span>
+            <span class="auth-badge">2026</span>
+        </div>
+
+        <!-- Шаг 1: Пароль -->
+        <div class="auth-step active" id="stepPassword">
+            <p class="auth-subtitle">Доступ защищён паролем</p>
+            <label class="auth-label" for="passwordInput">Введите пароль</label>
+            <input type="password" class="auth-input" id="passwordInput" placeholder="Пароль" autocomplete="off">
+            <div class="auth-error" id="passwordError"></div>
+            <button class="auth-btn" id="passwordBtn">Продолжить</button>
+        </div>
+
+        <!-- Шаг 2: Имя профиля -->
+        <div class="auth-step" id="stepProfile">
+            <p class="auth-subtitle">Создайте профиль</p>
+            <div style="text-align:center;font-size:2.5rem;margin-bottom:12px;">👤</div>
+            <label class="auth-label" for="nameInput">Как вас зовут?</label>
+            <input type="text" class="auth-input" id="nameInput" placeholder="Ваше имя" maxlength="40" autocomplete="name">
+            <div class="auth-error" id="nameError"></div>
+            <button class="auth-btn" id="nameBtn">Начать обучение</button>
+            <div class="auth-step-info">Имя будет использовано в сертификате</div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== DEV PANEL ========== -->
+<div class="dev-panel" id="devPanel">
+    <div class="dev-topbar">
+        <div class="dev-topbar-left">
+            <div class="brand-logo">
+                <span>VIBE.CODE</span>
+                <span class="brand-badge dev">DEV</span>
+            </div>
+        </div>
+        <div class="dev-topbar-right">
+            <button class="dev-btn" id="devRefreshBtn">🔄 Обновить</button>
+            <button class="dev-btn danger" id="devClearLogBtn">🗑 Очистить журнал</button>
+            <button class="dev-btn" id="devLogoutBtn">⏻ Выйти</button>
+        </div>
+    </div>
+    <div class="dev-content">
+        <h1 class="dev-title">Панель разработчика</h1>
+        <p class="dev-sub">Все профили, действия и события на сайте в реальном времени</p>
+
+        <div class="dev-stats" id="devStats"></div>
+
+        <div class="dev-section">
+            <h2>👥 Профили пользователей <span class="count" id="devProfilesCount">0</span></h2>
+            <div id="devProfilesTable"></div>
+        </div>
+
+        <div class="dev-section">
+            <h2>📊 Журнал действий <span class="count" id="devLogCount">0</span></h2>
+            <div class="dev-filter-row">
+                <input type="text" id="devLogSearch" placeholder="Поиск по действиям, именам, деталям...">
+                <select id="devLogTypeFilter">
+                    <option value="all">Все типы</option>
+                    <option value="auth">Авторизация</option>
+                    <option value="lesson">Уроки</option>
+                    <option value="progress">Прогресс</option>
+                    <option value="cert">Сертификат</option>
+                    <option value="system">Система</option>
+                </select>
+                <select id="devLogLimit">
+                    <option value="50">50 записей</option>
+                    <option value="100" selected>100 записей</option>
+                    <option value="500">500 записей</option>
+                    <option value="0">Все</option>
+                </select>
+            </div>
+            <div id="devLogList"></div>
+        </div>
+    </div>
+</div>
+
+<header class="mobile-header">
+    <div class="brand-logo">
+        <span>VIBE.CODE</span>
+        <span class="brand-badge">2026</span>
+    </div>
+    <button class="burger-btn" id="burgerBtn" aria-label="Меню">☰</button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="app-container">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-top-row">
+                <div class="brand-logo">
+                    <span>VIBE.CODE</span>
+                    <span class="brand-badge">PRO</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">🌙</button>
+            </div>
+
+            <div class="profile-widget">
+                <div class="profile-avatar" id="profileAvatar">?</div>
+                <div class="profile-info">
+                    <div class="profile-name" id="profileName">Гость</div>
+                    <div class="profile-status">В сети</div>
+                </div>
+                <button class="profile-logout" id="logoutBtn" title="Выйти из профиля" aria-label="Выйти из профиля">⏻</button>
+            </div>
+
+            <button class="continue-btn" id="continueBtn">▶ Продолжить обучение</button>
+            <div class="progress-widget">
+                <div class="progress-top">
+                    <span>Прогресс</span>
+                    <span class="progress-percent" id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="nav-list" id="navList"></ul>
+        <button class="cert-sidebar-btn" id="certSidebarBtn">🎓 Скачать сертификат</button>
+        <div class="sidebar-footer">
+            <span>Playerok Edition</span>
+            <button class="reset-btn" id="resetProgressBtn">Сброс</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div id="lessonView" class="lesson-container"></div>
+    </main>
+</div>
+
+<button class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх">↑</button>
+
+<div class="sticky-complete" id="stickyComplete">
+    <button id="stickyCompleteBtn">✓ Отметить урок пройденным</button>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="certModal">
+    <div class="modal-card">
+        <h3>🎓 Сертификат</h3>
+        <p>Имя из профиля можно изменить перед скачиванием.</p>
+        <input type="text" class="modal-input" id="certNameInput" placeholder="Ваше имя" maxlength="60" autocomplete="name">
+        <div class="modal-actions">
+            <button class="modal-btn" id="certCancelBtn">Отмена</button>
+            <button class="modal-btn primary" id="certConfirmBtn">Скачать PNG</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ============================================================
+   ДАННЫЕ КУРСА
+   ============================================================ */
+const lessonsData = [
+{
+    id: 1,
+    title: "Введение в вайбкодинг: нейросети, AI-агенты и монетизация на Playerok",
+    duration: "25 мин",
+    level: "База + Практика",
+    content: `
+        <p>Добро пожаловать в новую реальность разработки. Если ещё пару лет назад создание собственного веб-сервиса, Telegram-бота или лендинга требовало месяцев зубрёжки синтаксиса, то в <strong>2026 году</strong> правила игры окончательно изменились. На смену классическому программированию пришёл <strong>вайбкодинг (Vibe Coding)</strong>.</p>
+
+        <div class="glass-card highlight">
+            <strong>Что такое вайбкодинг простыми словами?</strong><br>
+            Это подход к разработке, при котором вы выступаете в роли <em>архитектора, арт-директора и тестировщика</em>, а рутинное написание кода на 95–100% делегируете языковым моделям и AI-агентам.
+        </div>
+
+        <div class="video-placeholder">
+            <span class="play-icon">▶</span>
+            Видео-демонстрация: обзор AI-инструментов 2026
+        </div>
+
+        <h2>1. Почему не нужно учить синтаксис с нуля</h2>
+        <p>Классическое обучение строится снизу вверх: переменные → циклы → фреймворки → первый кривой сайт. Вайбкодинг работает <strong>сверху вниз</strong>: вы сразу создаёте продукт, а понимание приходит в процессе общения с нейросетью.</p>
+        <ul>
+            <li><strong>Скорость прототипирования выросла в 10–20 раз.</strong></li>
+            <li><strong>Низкий порог входа:</strong> не нужно помнить CSS-центрирование или вебхуки Telegram.</li>
+            <li><strong>Фокус на ценности:</strong> покупателю важен работающий продукт, а не то, как вы его собрали.</li>
+        </ul>
+
+        <h2>2. Стек 2026: модели и инструменты</h2>
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-card-header">
+                    <span class="tool-name">Claude</span>
+                    <span class="tool-role">Король кода</span>
+                </div>
+                <p>Эталон для фронтенда, сложной логики и рефакторинга. Лучше всех понимает эстетику UI/UX.</p>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-header">
+                    <span class="tool-name">DeepSeek</span>
+                    <span class="tool-role">Бесплатная мощь</span>
+                </div>
+                <p>Фаворит для старта без вложений. Отлично справляется с алгоритмами и бэкендом.</p>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-header">
+                    <span class="tool-name">Gemini</span>
+                    <span class="tool-role">Контекст</span>
+                </div>
+                <p>Незаменима для анализа десятков файлов, документации и скриншотов интерфейса.</p>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-header">
+                    <span class="tool-name">GPT</span>
+                    <span class="tool-role">Архитектор</span>
+                </div>
+                <p>Сильна в проектировании структуры проекта, ТЗ и бизнес-логике.</p>
+            </div>
+        </div>
+
+        <h3>AI-редакторы и генераторы</h3>
+        <ul>
+            <li><strong>Cursor:</strong> AI-редактор с агентом Composer.</li>
+            <li><strong>Windsurf:</strong> конкурент Cursor с индексацией кодовой базы.</li>
+            <li><strong>Bolt.new / Lovable:</strong> браузерные комбайны для мгновенного деплоя.</li>
+        </ul>
+
+        <h2>3. AI-агенты и субагенты</h2>
+        <p>Не пытайтесь сделать всё одним запросом. Профессиональный вайбкодер строит <strong>конвейер из ролей</strong>:</p>
+
+        <div class="pipeline">
+            <div class="pipeline-step">
+                <span class="step-badge">АГЕНТ 1: ПРОДАКТ</span>
+                <div><strong>Проектировщик ТЗ.</strong> Задаёт уточняющие вопросы, продумывает экраны и составляет спецификацию.</div>
+            </div>
+            <div class="pipeline-step">
+                <span class="step-badge">АГЕНТ 2: ДИЗАЙНЕР</span>
+                <div><strong>UI/UX-архитектор.</strong> Определяет палитру, шрифты, отступы, адаптивность.</div>
+            </div>
+            <div class="pipeline-step">
+                <span class="step-badge">АГЕНТ 3: РАЗРАБОТЧИК</span>
+                <div><strong>Кодер-исполнитель.</strong> Пишет модульный код строго по инструкции.</div>
+            </div>
+            <div class="pipeline-step">
+                <span class="step-badge">АГЕНТ 4: QA</span>
+                <div><strong>Ревьюер.</strong> Ищет баги и предлагает точечные исправления.</div>
+            </div>
+        </div>
+
+        <h2>4. От идеи до GitHub Pages</h2>
+        <ol>
+            <li><strong>Микро-идея:</strong> генератор чеков, калькулятор доходности, гайд-курс или мини-игра.</li>
+            <li><strong>ТЗ через LLM:</strong> структура SPA в одном <code>index.html</code>.</li>
+            <li><strong>MVP:</strong> генерируем код, открываем в браузере.</li>
+            <li><strong>Итерации:</strong> скриншот → правки → повтор.</li>
+            <li><strong>Публикация:</strong> GitHub → GitHub Pages → HTTPS-ссылка через 60 секунд.</li>
+        </ol>
+
+        <h2>5. Монетизация на Playerok</h2>
+        <ul>
+            <li><strong>Готовые шаблоны и скрипты (пассивный доход):</strong> сайты-визитки, курсы, боты.</li>
+            <li><strong>Услуга «Сайт за 24 часа»:</strong> 1 500–4 000 ₽ вместо 15 000–30 000 ₽ у студий.</li>
+            <li><strong>Упаковка чужих проектов:</strong> деплой, редизайн, установка ботов.</li>
+        </ul>
+
+        <div class="glass-card warning">
+            <strong>Типичные ошибки:</strong> продажа сырого кода без инструкции, отсутствие адаптивности, обещание невозможного.
+        </div>
+
+        <h2>Практика: мастер-промпт</h2>
+        <div class="prompt-box">
+            <div class="prompt-header">
+                <span class="prompt-label">PROMPT // АРХИТЕКТОР</span>
+                <button class="copy-btn">📋 Скопировать</button>
+            </div>
+            <div class="prompt-content">Выступи в роли Senior Product Architect и Lead Frontend Developer. 
+Я хочу создать веб-продукт: [ОПИШИ ИДЕЮ В 2 ПРЕДЛОЖЕНИЯХ].
+
+Не пиши код сразу. Сначала выполни роль Агента-Проектировщика:
+1. Предложи оптимальную структуру экранов и ключевые фичи для MVP в одном файле index.html.
+2. Опиши визуальный стиль (палитру, типографику, UI-паттерны).
+3. Составь пошаговое ТЗ для генерации кода.</div>
+            <button class="prompt-collapse">▼ Развернуть полностью</button>
+        </div>
+
+        <div class="quiz-block" data-lesson="1">
+            <h3>🧪 Проверь себя</h3>
+            <div class="quiz-question" data-correct="1">
+                <div class="quiz-q-text">1. Что такое вайбкодинг?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">Программирование без компьютера</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">Разработка через естественный язык с делегированием кода ИИ</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">Только написание CSS вручную</button>
+                </div>
+            </div>
+            <div class="quiz-question" data-correct="2">
+                <div class="quiz-q-text">2. Какой агент продумывает структуру экранов?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">QA-тестировщик</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">Кодер-исполнитель</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">Агент-Проектировщик (Продакт)</button>
+                </div>
+            </div>
+            <div class="quiz-question" data-correct="0">
+                <div class="quiz-q-text">3. Где бесплатно опубликовать одностраничный сайт?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">GitHub Pages</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">Только на платном хостинге</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">Нигде</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="homework-block">
+            <h3>📝 Домашнее задание</h3>
+            <p>Придумайте микро-идею цифрового продукта (генератор, калькулятор, гайд) и прогоните её через мастер-промпт выше. Сохраните полученное ТЗ — оно понадобится в следующих уроках.</p>
+        </div>
+    `
+},
+{
+    id: 2,
+    title: "Промпт-инжиниринг для кода: как писать ТЗ без галлюцинаций",
+    duration: "20 мин",
+    level: "Практика",
+    content: `
+        <p>Нейросеть — это не волшебник, а очень способный, но буквальный исполнитель. Качество результата на 80% зависит от качества вашего запроса. В этом уроке разберём, как формулировать ТЗ, чтобы не получать «сокращённый» код с комментариями <code>// остальной код здесь</code>.</p>
+
+        <div class="glass-card highlight">
+            <strong>Формула идеального промпта:</strong> Роль + Контекст + Стек + Ограничения + Формат вывода.
+        </div>
+
+        <h2>1. Почему ИИ «галлюцинирует»</h2>
+        <ul>
+            <li><strong>Переполнение контекста:</strong> если файл огромный, модель «забывает» части.</li>
+            <li><strong>Неоднозначность:</strong> «сделай красиво» — что это значит?</li>
+            <li><strong>Слишком много задач сразу:</strong> 10 фич в одном запросе = каша.</li>
+        </ul>
+
+        <h2>2. Метод атомарных итераций</h2>
+        <p>Одна фича — один запрос. Сделали кнопку — проверили — перешли к следующей. Так вы контролируете каждый шаг.</p>
+
+        <div class="video-placeholder">
+            <span class="play-icon">▶</span>
+            Видео: атомарные итерации в реальном времени
+        </div>
+
+        <h2>3. Промпты-предохранители</h2>
+        <p>Всегда вставляйте эти фразы в конец запроса:</p>
+        <ul>
+            <li>«Выдай полный код файла целиком»</li>
+            <li>«Запрещено сокращать участки комментариями»</li>
+            <li>«Сохрани текущую стилистику»</li>
+        </ul>
+
+        <div class="prompt-box">
+            <div class="prompt-header">
+                <span class="prompt-label">PROMPT // ЖЁСТКИЙ КОНТРОЛЬ</span>
+                <button class="copy-btn">📋 Скопировать</button>
+            </div>
+            <div class="prompt-content">Внеси следующие изменения в мой код: [ОПИСАНИЕ ПРАВКИ].
+Строгие правила:
+1. Выдай полный, готовый к запуску код файла целиком.
+2. Запрещено сокращать участки кода комментариями.
+3. Сохрани текущую стилистику и названия переменных.</div>
+            <button class="prompt-collapse">▼ Развернуть полностью</button>
+        </div>
+
+        <div class="quiz-block" data-lesson="2">
+            <h3>🧪 Проверь себя</h3>
+            <div class="quiz-question" data-correct="1">
+                <div class="quiz-q-text">1. Что нужно добавить в промпт, чтобы ИИ не сокращал код?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">«Сделай красиво»</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">«Выдай полный код без сокращений»</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">Ничего, он и так не сокращает</button>
+                </div>
+            </div>
+            <div class="quiz-question" data-correct="0">
+                <div class="quiz-q-text">2. Сколько фич просить за один раз?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">Одну</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">10–15</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">Все сразу</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="homework-block">
+            <h3>📝 Домашнее задание</h3>
+            <p>Возьмите ТЗ из прошлого урока и попросите ИИ реализовать первую фичу с промптом-предохранителем. Проверьте, что код полный.</p>
+        </div>
+    `
+},
+{
+    id: 3,
+    title: "GitHub и деплой проекта за 5 минут",
+    duration: "18 мин",
+    level: "Практика",
+    content: `
+        <p>Ваш сайт готов. Теперь нужно, чтобы его увидели. В 2026 году деплой статичного сайта занимает ровно 5 минут и не требует командной строки.</p>
+
+        <h2>1. Что такое репозиторий</h2>
+        <p>Репозиторий — это папка с кодом в облаке. GitHub бесплатно даёт неограниченное количество репозиториев.</p>
+
+        <h2>2. Деплой через веб-интерфейс</h2>
+        <ol>
+            <li>Заходите на <code>github.com</code>, регистрируетесь.</li>
+            <li>Нажимаете «New repository», называете, создаёте.</li>
+            <li>Загружаете файл <code>index.html</code> через кнопку «Add file → Upload files».</li>
+            <li>Идёте в Settings → Pages → Source: main → Save.</li>
+            <li>Через 60 секунд сайт живёт по адресу <code>username.github.io/repo</code>.</li>
+        </ol>
+
+        <div class="glass-card warning">
+            <strong>Типичные ошибки:</strong> файл называется <code>Index.html</code> (с большой буквы) → 404. Или файл лежит не в корне.
+        </div>
+
+        <div class="video-placeholder">
+            <span class="play-icon">▶</span>
+            Видео: деплой на GitHub Pages за 5 минут
+        </div>
+
+        <div class="prompt-box">
+            <div class="prompt-header">
+                <span class="prompt-label">PROMPT // README.MD</span>
+                <button class="copy-btn">📋 Скопировать</button>
+            </div>
+            <div class="prompt-content">Напиши профессиональный README.md для моего GitHub-репозитория. 
+Проект: [ОПИСАНИЕ].
+Разделы: Описание, Стек, Инструкция по запуску, Деплой на GitHub Pages, Лицензия.</div>
+            <button class="prompt-collapse">▼ Развернуть полностью</button>
+        </div>
+
+        <div class="quiz-block" data-lesson="3">
+            <h3>🧪 Проверь себя</h3>
+            <div class="quiz-question" data-correct="2">
+                <div class="quiz-q-text">1. Где включить хостинг для статичного сайта на GitHub?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">Settings → Secrets</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">Actions → New workflow</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">Settings → Pages</button>
+                </div>
+            </div>
+            <div class="quiz-question" data-correct="1">
+                <div class="quiz-q-text">2. Как должен называться главный файл?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">Index.html (с большой буквы)</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">index.html (строчными)</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">main.html</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="homework-block">
+            <h3>📝 Домашнее задание</h3>
+            <p>Опубликуйте MVP из первого урока на GitHub Pages. Пришлите ссылку себе в заметки — это будет ваше первое портфолио.</p>
+        </div>
+    `
+},
+{
+    id: 4,
+    title: "Продающие лендинги и сайты-визитки на HTML/CSS/JS",
+    duration: "22 мин",
+    level: "Практика",
+    content: `
+        <p>Лендинг — самый продаваемый цифровой товар на Playerok. Разберём анатомию конверсионной страницы и соберём её в одном файле.</p>
+
+        <h2>1. Анатомия лендинга</h2>
+        <ul>
+            <li><strong>Hero-секция:</strong> сильный оффер + кнопка действия.</li>
+            <li><strong>Боли и выгоды:</strong> почему клиенту это нужно.</li>
+            <li><strong>Демонстрация:</strong> скриншоты или интерактив.</li>
+            <li><strong>Тарифы:</strong> 2–3 варианта цены.</li>
+            <li><strong>FAQ:</strong> снимаем последние возражения.</li>
+            <li><strong>Футер:</strong> контакты, ссылки.</li>
+        </ul>
+
+        <h2>2. Однофайловая архитектура</h2>
+        <p>Весь код в одном <code>index.html</code> — идеально для Playerok: покупатель скачал один файл, открыл, всё работает.</p>
+
+        <div class="video-placeholder">
+            <span class="play-icon">▶</span>
+            Видео: сборка лендинга за 15 минут
+        </div>
+
+        <div class="prompt-box">
+            <div class="prompt-header">
+                <span class="prompt-label">PROMPT // ЛЕНДИНГ</span>
+                <button class="copy-btn">📋 Скопировать</button>
+            </div>
+            <div class="prompt-content">Создай одностраничный продающий лендинг в одном файле index.html для [ПРОДУКТ].
+Секции:
+1. Липкая шапка с кнопкой действия.
+2. Hero с оффером.
+3. Блок преимуществ (3-4 карточки).
+4. Калькулятор стоимости.
+5. FAQ-аккордеон.
+Дизайн: современный тёмный стиль, полный адаптив.</div>
+            <button class="prompt-collapse">▼ Развернуть полностью</button>
+        </div>
+
+        <div class="quiz-block" data-lesson="4">
+            <h3>🧪 Проверь себя</h3>
+            <div class="quiz-question" data-correct="0">
+                <div class="quiz-q-text">1. Что должно быть на первом экране?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">Сильный оффер + кнопка действия</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">Длинная история компании</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">Юридическая информация</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="homework-block">
+            <h3>📝 Домашнее задание</h3>
+            <p>Соберите лендинг для любого воображаемого продукта (курс, бот, шаблон). Опубликуйте на GitHub Pages.</p>
+        </div>
+    `
+},
+{
+    id: 5,
+    title: "Telegram-боты на Python с нуля (aiogram 3)",
+    duration: "25 мин",
+    level: "Практика",
+    content: `
+        <p>Telegram-бот — один из самых востребованных цифровых товаров на Playerok. С помощью ИИ вы соберёте рабочего бота за вечер.</p>
+
+        <h2>1. Получение токена</h2>
+        <p>Пишете <code>@BotFather</code> → <code>/newbot</code> → придумываете имя → получаете токен.</p>
+
+        <h2>2. Библиотека aiogram 3.x</h2>
+        <p>Современная асинхронная библиотека. Всегда указывайте её в промптах, чтобы ИИ не выдал устаревший код на <code>pyTelegramBotAPI</code>.</p>
+
+        <h2>3. Сценарии</h2>
+        <ul>
+            <li>Меню с inline-кнопками.</li>
+            <li>Приём заявок с пересылкой админу.</li>
+            <li>Автовыдача цифровых товаров.</li>
+        </ul>
+
+        <div class="video-placeholder">
+            <span class="play-icon">▶</span>
+            Видео: бот на aiogram 3 за 20 минут
+        </div>
+
+        <div class="prompt-box">
+            <div class="prompt-header">
+                <span class="prompt-label">PROMPT // TELEGRAM-БОТ</span>
+                <button class="copy-btn">📋 Скопировать</button>
+            </div>
+            <div class="prompt-content">Напиши Telegram-бота на Python с библиотекой aiogram 3.x.
+Функционал:
+1. /start → приветствие + inline-клавиатура: «Каталог», «О нас», «Поддержка».
+2. В «Каталог» — выбор позиции и кнопка «Купить», после чего бот просит контакт и пересылает админу по ADMIN_ID.
+Выдай полный bot.py, requirements.txt и инструкцию по запуску.</div>
+            <button class="prompt-collapse">▼ Развернуть полностью</button>
+        </div>
+
+        <div class="quiz-block" data-lesson="5">
+            <h3>🧪 Проверь себя</h3>
+            <div class="quiz-question" data-correct="1">
+                <div class="quiz-q-text">1. Какая библиотека актуальна в 2026?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">pyTelegramBotAPI</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">aiogram 3.x</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">telebot</button>
+                </div>
+            </div>
+            <div class="quiz-question" data-correct="2">
+                <div class="quiz-q-text">2. Где получить токен бота?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">На github.com</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">В настройках Telegram</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">У @BotFather</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="homework-block">
+            <h3>📝 Домашнее задание</h3>
+            <p>Создайте бота с меню и кнопкой «Купить», которая пересылает заявку вам. Запустите локально и проверьте.</p>
+        </div>
+    `
+},
+{
+    id: 6,
+    title: "Базы данных и API без боли",
+    duration: "20 мин",
+    level: "Практика",
+    content: `
+        <p>Проект без данных — это просто картинка. Разберём, где хранить данные и как подключать сторонние API.</p>
+
+        <h2>1. Три уровня хранения</h2>
+        <ul>
+            <li><strong>localStorage:</strong> для простых настроек в браузере.</li>
+            <li><strong>SQLite:</strong> для локальных ботов и скриптов.</li>
+            <li><strong>Supabase:</strong> бесплатный облачный Postgres для веб-приложений.</li>
+        </ul>
+
+        <h2>2. API простыми словами</h2>
+        <p>API — это «розетка», через которую ваш код получает данные из другого сервиса: курсы валют, погоду, ответы нейросети.</p>
+
+        <div class="glass-card warning">
+            <strong>Важно:</strong> никогда не вшивайте секретные API-ключи в публичный фронтенд на GitHub. Используйте серверные функции.
+        </div>
+
+        <div class="video-placeholder">
+            <span class="play-icon">▶</span>
+            Видео: подключение OpenRouter API
+        </div>
+
+        <div class="prompt-box">
+            <div class="prompt-header">
+                <span class="prompt-label">PROMPT // REST API</span>
+                <button class="copy-btn">📋 Скопировать</button>
+            </div>
+            <div class="prompt-content">Напиши асинхронный модуль на JavaScript (fetch) для получения данных с [URL API] и отрисовки в карточках.
+Обязательно:
+1. Индикатор загрузки.
+2. Сообщение об ошибке.
+3. Кэширование в localStorage на 10 минут.</div>
+            <button class="prompt-collapse">▼ Развернуть полностью</button>
+        </div>
+
+        <div class="quiz-block" data-lesson="6">
+            <h3>🧪 Проверь себя</h3>
+            <div class="quiz-question" data-correct="0">
+                <div class="quiz-q-text">1. Где хранить простые настройки в браузере?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">localStorage</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">PostgreSQL</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">Redis</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="homework-block">
+            <h3>📝 Домашнее задание</h3>
+            <p>Подключите бесплатный API (курс валют или погоду) к любому своему проекту с индикатором загрузки.</p>
+        </div>
+    `
+},
+{
+    id: 7,
+    title: "Отладка и рефакторинг: как заставить ИИ чинить ошибки",
+    duration: "18 мин",
+    level: "Практика",
+    content: `
+        <p>Ошибки будут всегда. Важно уметь быстро их находить и передавать ИИ так, чтобы он не ломал всё остальное.</p>
+
+        <h2>1. DevTools (F12)</h2>
+        <p>Открываете консоль, копируете красную ошибку, отдаёте нейросети. 90% багов решаются за один шаг.</p>
+
+        <h2>2. Мультимодальная отладка</h2>
+        <p>Скриншот поехавшей вёрстки → Claude или Gemini → получаете точный CSS-фикс.</p>
+
+        <h2>3. Выход из «петли багов»</h2>
+        <p>Если модель три раза пытается починить и ломает сильнее — сбросьте контекст и начните заново с чистого запроса.</p>
+
+        <div class="video-placeholder">
+            <span class="play-icon">▶</span>
+            Видео: разбор реального бага в DevTools
+        </div>
+
+        <div class="prompt-box">
+            <div class="prompt-header">
+                <span class="prompt-label">PROMPT // ДЕБАГГЕР</span>
+                <button class="copy-btn">📋 Скопировать</button>
+            </div>
+            <div class="prompt-content">В коде возникла ошибка:
+[ВСТАВЬ ТЕКСТ ИЗ КОНСОЛИ]
+
+Алгоритм:
+1. Объясни в 2 предложениях первопричину.
+2. Покажи только фрагмент: БЫЛО → СТАЛО.
+3. Убедись, что не затронут остальной функционал.</div>
+            <button class="prompt-collapse">▼ Развернуть полностью</button>
+        </div>
+
+        <div class="quiz-block" data-lesson="7">
+            <h3>🧪 Проверь себя</h3>
+            <div class="quiz-question" data-correct="1">
+                <div class="quiz-q-text">1. Где смотреть ошибки в браузере?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">В настройках сайта</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">DevTools → Console (F12)</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">В README</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="homework-block">
+            <h3>📝 Домашнее задание</h3>
+            <p>Откройте DevTools на своём проекте, найдите любую ошибку (или создайте намеренно) и почините её через промпт-дебаггер.</p>
+        </div>
+    `
+},
+{
+    id: 8,
+    title: "Мобильная разработка: PWA и Telegram Mini Apps",
+    duration: "22 мин",
+    level: "Продвинутый",
+    content: `
+        <p>В 2026 году мобильный опыт — это не «дополнение», а основной сценарий. Разберём два тренда: PWA и Telegram Mini Apps.</p>
+
+        <h2>1. PWA (Progressive Web App)</h2>
+        <p>Любой сайт можно установить на рабочий стол iOS/Android без App Store. Нужны: <code>manifest.json</code> + service worker.</p>
+
+        <h2>2. Telegram Mini Apps (TMA)</h2>
+        <p>Веб-приложение, открывающееся внутри Telegram. Тренд №1 в 2026.</p>
+
+        <div class="glass-card highlight">
+            <strong>Преимущества TMA:</strong> не нужно скачивать приложение, есть доступ к имени пользователя, теме оформления и вибрации смартфона.
+        </div>
+
+        <div class="video-placeholder">
+            <span class="play-icon">▶</span>
+            Видео: сборка TMA за 15 минут
+        </div>
+
+        <div class="prompt-box">
+            <div class="prompt-header">
+                <span class="prompt-label">PROMPT // TELEGRAM MINI APP</span>
+                <button class="copy-btn">📋 Скопировать</button>
+            </div>
+            <div class="prompt-content">Адаптируй мой сайт под Telegram Mini App:
+1. Подключи telegram-web-app.js.
+2. Добавь Telegram.WebApp.ready() и expand() при загрузке.
+3. Отобрази приветствие с initDataUnsafe.user.first_name (или «Гость» в браузере).
+4. Добавь HapticFeedback.impactOccurred на кнопки.</div>
+            <button class="prompt-collapse">▼ Развернуть полностью</button>
+        </div>
+
+        <div class="quiz-block" data-lesson="8">
+            <h3>🧪 Проверь себя</h3>
+            <div class="quiz-question" data-correct="2">
+                <div class="quiz-q-text">1. Что нужно для PWA?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">Только купить домен</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">App Store аккаунт</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">manifest.json + service worker</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="homework-block">
+            <h3>📝 Домашнее задание</h3>
+            <p>Добавьте manifest.json к своему проекту и проверьте установку на телефон. Или подключите проект к Telegram-боту как Mini App.</p>
+        </div>
+    `
+},
+{
+    id: 9,
+    title: "Упаковка и дизайн: чтобы сайт не выглядел шаблонным",
+    duration: "20 мин",
+    level: "Продвинутый",
+    content: `
+        <p>Дизайн «от нейросети» узнаётся с первой секунды. Разберём, как сделать стильный продукт.</p>
+
+        <h2>1. Как распознать шаблон</h2>
+        <ul>
+            <li>Стандартный синий Bootstrap-градиент.</li>
+            <li>Дефолтные тени и скругления.</li>
+            <li>Иконки FontAwesome без изменений.</li>
+        </ul>
+
+        <h2>2. Тренды 2026</h2>
+        <ul>
+            <li>Bento-сетки (как у Apple).</li>
+            <li>Тёмный glassmorphism.</li>
+            <li>Тонкие полупрозрачные границы (<code>1px solid rgba(255,255,255,0.08)</code>).</li>
+            <li>Точечные неоновые свечения — редко.</li>
+        </ul>
+
+        <h2>3. Типографика</h2>
+        <p>Правильные пары шрифтов: <code>Inter</code> + <code>JetBrains Mono</code>. Достаточно двух.</p>
+
+        <div class="video-placeholder">
+            <span class="play-icon">▶</span>
+            Видео: до/после редизайна
+        </div>
+
+        <div class="prompt-box">
+            <div class="prompt-header">
+                <span class="prompt-label">PROMPT // РЕДИЗАЙН</span>
+                <button class="copy-btn">📋 Скопировать</button>
+            </div>
+            <div class="prompt-content">Проведи UI/UX-редизайн моего HTML, не меняя логику.
+Принципы:
+- Тёмная палитра (#0d1117).
+- Карточки с backdrop-filter: blur.
+- Увеличенные padding.
+- Микро-анимации на hover.</div>
+            <button class="prompt-collapse">▼ Развернуть полностью</button>
+        </div>
+
+        <div class="quiz-block" data-lesson="9">
+            <h3>🧪 Проверь себя</h3>
+            <div class="quiz-question" data-correct="0">
+                <div class="quiz-q-text">1. Какая пара шрифтов — классика?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">Inter + JetBrains Mono</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">Comic Sans + Arial</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">Times New Roman + Courier</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="homework-block">
+            <h3>📝 Домашнее задание</h3>
+            <p>Возьмите старый проект и прогоните через промпт-редизайн. Сравните «до/после».</p>
+        </div>
+    `
+},
+{
+    id: 10,
+    title: "Масштабирование заработка на Playerok и фрилансе",
+    duration: "22 мин",
+    level: "Продвинутый",
+    content: `
+        <p>Вы дошли до финала. Теперь — как превратить навык в стабильный доход.</p>
+
+        <h2>1. Оформление карточки товара</h2>
+        <ul>
+            <li>Заголовок с ключевыми словами.</li>
+            <li>Обложка с высоким CTR.</li>
+            <li>Честное описание: что входит, кому подойдёт, как запустить.</li>
+        </ul>
+
+        <h2>2. Автовыдача</h2>
+        <p>Настраиваете автовыдачу ссылки на GitHub Pages → продажи идут, пока вы спите.</p>
+
+        <h2>3. Портфолио</h2>
+        <p>Собственный сайт-витрина со всеми проектами. Поднимает средний чек в 2–3 раза.</p>
+
+        <h2>4. Апсейлы</h2>
+        <p>После покупки шаблона предлагаете установку, кастомизацию, добавление логотипа — +50–100% к чеку.</p>
+
+        <div class="video-placeholder">
+            <span class="play-icon">▶</span>
+            Видео: разбор успешных лотов на Playerok
+        </div>
+
+        <div class="prompt-box">
+            <div class="prompt-header">
+                <span class="prompt-label">PROMPT // ОПИСАНИЕ ЛОТА</span>
+                <button class="copy-btn">📋 Скопировать</button>
+            </div>
+            <div class="prompt-content">Напиши продающее описание для Playerok.
+Товар: [НАЗВАНИЕ].
+Структура:
+1. Яркий первый абзац — главная боль.
+2. «Что входит» списком.
+3. «Кому подойдёт».
+4. 3 частых вопроса.
+Тон: дружелюбный, без спама.</div>
+            <button class="prompt-collapse">▼ Развернуть полностью</button>
+        </div>
+
+        <div class="quiz-block" data-lesson="10">
+            <h3>🧪 Проверь себя</h3>
+            <div class="quiz-question" data-correct="1">
+                <div class="quiz-q-text">1. Что даёт автовыдача?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">Ничего</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">Продажи 24/7 без вашего участия</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">Только рейтинг</button>
+                </div>
+            </div>
+            <div class="quiz-question" data-correct="2">
+                <div class="quiz-q-text">2. Что такое апсейл?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-idx="0" aria-pressed="false">Возврат товара</button>
+                    <button class="quiz-option" data-idx="1" aria-pressed="false">Скидка</button>
+                    <button class="quiz-option" data-idx="2" aria-pressed="false">Допродажа после покупки</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="homework-block">
+            <h3>📝 Домашнее задание</h3>
+            <p>Оформите карточку товара на Playerok по шаблону из урока. Опубликуйте хотя бы один продукт и получите первый отзыв.</p>
+        </div>
+
+        <button class="cert-button" id="certBtn" disabled>🎓 Скачать сертификат</button>
+    `
+}
+];
+
+/* ============================================================
+   КОНСТАНТЫ
+   ============================================================ */
+const STORAGE_KEY = 'vibecoding_course_progress_v2';
+const LAST_KEY = 'vibe_last_lesson_v2';
+const THEME_KEY = 'vibe_theme_v2';
+const ACH_KEY = 'vibe_achievements_v2';
+const AUTH_KEY = 'vibe_auth_v2';
+const PROFILE_KEY = 'vibe_profile_v2';
+const DEVLOG_KEY = 'vibe_devlog_v2';
+const PROFILES_LIST_KEY = 'vibe_profiles_list_v2';
+const DEV_AUTH_KEY = 'vibe_dev_auth_v2';
+const TOTAL_LESSONS = lessonsData.length;
+
+/* ПАРОЛИ */
+const ACCESS_PASSWORD = '@$woPmL) (0/! Uytplayrok';   // ученик
+const DEV_PASSWORD = 'папакороль108';                  // разработчик
+
+/* ============================================================
+   DOM
+   ============================================================ */
+const authScreen = document.getElementById('authScreen');
+const stepPassword = document.getElementById('stepPassword');
+const stepProfile = document.getElementById('stepProfile');
+const passwordInput = document.getElementById('passwordInput');
+const passwordBtn = document.getElementById('passwordBtn');
+const passwordError = document.getElementById('passwordError');
+const nameInput = document.getElementById('nameInput');
+const nameBtn = document.getElementById('nameBtn');
+const nameError = document.getElementById('nameError');
+const profileAvatar = document.getElementById('profileAvatar');
+const profileName = document.getElementById('profileName');
+const logoutBtn = document.getElementById('logoutBtn');
+
+const navList = document.getElementById('navList');
+const lessonView = document.getElementById('lessonView');
+const progressPercent = document.getElementById('progressPercent');
+const progressBarFill = document.getElementById('progressBarFill');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+const burgerBtn = document.getElementById('burgerBtn');
+const resetProgressBtn = document.getElementById('resetProgressBtn');
+const themeToggle = document.getElementById('themeToggle');
+const continueBtn = document.getElementById('continueBtn');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+const stickyCompleteBtn = document.getElementById('stickyCompleteBtn');
+const certSidebarBtn = document.getElementById('certSidebarBtn');
+const toastContainer = document.getElementById('toastContainer');
+const certModal = document.getElementById('certModal');
+const certNameInput = document.getElementById('certNameInput');
+const certCancelBtn = document.getElementById('certCancelBtn');
+const certConfirmBtn = document.getElementById('certConfirmBtn');
+
+/* DEV PANEL DOM */
+const devPanel = document.getElementById('devPanel');
+const devRefreshBtn = document.getElementById('devRefreshBtn');
+const devClearLogBtn = document.getElementById('devClearLogBtn');
+const devLogoutBtn = document.getElementById('devLogoutBtn');
+const devStats = document.getElementById('devStats');
+const devProfilesCount = document.getElementById('devProfilesCount');
+const devProfilesTable = document.getElementById('devProfilesTable');
+const devLogCount = document.getElementById('devLogCount');
+const devLogList = document.getElementById('devLogList');
+const devLogSearch = document.getElementById('devLogSearch');
+const devLogTypeFilter = document.getElementById('devLogTypeFilter');
+const devLogLimit = document.getElementById('devLogLimit');
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let currentLessonId = 1;
+let completedLessons = [];
+let achievements = [];
+let lessonTimer = null;
+let lessonSeconds = 0;
+let revealObserver = null;
+let currentUser = '';
+let isAuthorized = false;
+let isDevMode = false;
+
+/* ============================================================
+   STORAGE
+   ============================================================ */
+function loadJSON(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function saveJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+
+function normalizeCompleted(arr) {
+    if (!Array.isArray(arr)) return [];
+    const seen = new Set();
+    return arr.filter(id => {
+        if (typeof id !== 'number' || seen.has(id)) return false;
+        if (!lessonsData.some(l => l.id === id)) return false;
+        seen.add(id);
+        return true;
+    }).sort((a, b) => a - b);
+}
+
+function normalizeAchievements(arr) {
+    return Array.isArray(arr) ? [...new Set(arr.filter(x => typeof x === 'string'))] : [];
+}
+
+completedLessons = normalizeCompleted(loadJSON(STORAGE_KEY, []));
+achievements = normalizeAchievements(loadJSON(ACH_KEY, []));
+
+const storedLast = parseInt(localStorage.getItem(LAST_KEY), 10);
+currentLessonId = lessonsData.some(l => l.id === storedLast) ? storedLast : 1;
+
+/* ============================================================
+   ЖУРНАЛ РАЗРАБОТЧИКА
+   ============================================================ */
+function loadDevLog() {
+    const arr = loadJSON(DEVLOG_KEY, []);
+    return Array.isArray(arr) ? arr : [];
+}
+
+function saveDevLog(log) {
+    // ограничим размер журнала 2000 записей
+    if (log.length > 2000) log = log.slice(-2000);
+    saveJSON(DEVLOG_KEY, log);
+}
+
+function logEvent(type, action, detail, user) {
+    const log = loadDevLog();
+    const entry = {
+        ts: Date.now(),
+        type: type || 'system',
+        action: action || '',
+        detail: detail || '',
+        user: user || currentUser || 'Аноним',
+        ua: navigator.userAgent.slice(0, 80)
+    };
+    log.push(entry);
+    saveDevLog(log);
+    // если панель разработчика открыта — обновим
+    if (isDevMode) renderDevPanel();
+}
+
+/* ============================================================
+   ПРОФИЛИ
+   ============================================================ */
+function loadProfiles() {
+    const arr = loadJSON(PROFILES_LIST_KEY, []);
+    return Array.isArray(arr) ? arr : [];
+}
+
+function saveProfiles(arr) {
+    saveJSON(PROFILES_LIST_KEY, arr);
+}
+
+function upsertProfile(name) {
+    const profiles = loadProfiles();
+    const now = Date.now();
+    const existing = profiles.find(p => p.name.toLowerCase() === name.toLowerCase());
+    if (existing) {
+        existing.lastLogin = now;
+        existing.logins = (existing.logins || 0) + 1;
+        // синхронизируем прогресс
+        existing.progress = completedLessons.length;
+        existing.completed = [...completedLessons];
+    } else {
+        profiles.push({
+            name,
+            created: now,
+            lastLogin: now,
+            logins: 1,
+            progress: completedLessons.length,
+            completed: [...completedLessons]
+        });
+    }
+    saveProfiles(profiles);
+}
+
+function updateProfileProgress() {
+    if (!currentUser) return;
+    const profiles = loadProfiles();
+    const p = profiles.find(x => x.name.toLowerCase() === currentUser.toLowerCase());
+    if (p) {
+        p.progress = completedLessons.length;
+        p.completed = [...completedLessons];
+        p.lastLogin = Date.now();
+        saveProfiles(profiles);
+    }
+}
+
+/* ============================================================
+   AUTH
+   ============================================================ */
+function showStep(step) {
+    stepPassword.classList.remove('active');
+    stepProfile.classList.remove('active');
+    if (step === 'password') stepPassword.classList.add('active');
+    else stepProfile.classList.add('active');
+    passwordError.textContent = '';
+    nameError.textContent = '';
+}
+
+function openAuth() {
+    authScreen.classList.remove('hidden');
+    isAuthorized = false;
+    showStep('password');
+    passwordInput.value = '';
+    setTimeout(() => passwordInput.focus(), 100);
+}
+
+function closeAuth() {
+    authScreen.classList.add('hidden');
+    isAuthorized = true;
+}
+
+function setProfileUI(name) {
+    if (!name) return;
+    profileName.textContent = name;
+    profileAvatar.textContent = name.trim().charAt(0).toUpperCase() || '?';
+    profileAvatar.classList.remove('dev');
+}
+
+passwordBtn.addEventListener('click', () => {
+    const val = passwordInput.value;
+
+    // 1) Проверка пароля разработчика
+    if (val === DEV_PASSWORD) {
+        passwordError.textContent = '';
+        isAuthorized = true;
+        isDevMode = true;
+        authScreen.classList.add('hidden');
+        localStorage.setItem(DEV_AUTH_KEY, 'granted');
+        logEvent('system', 'Вход в панель разработчика', 'Пароль разработчика принят', 'DEV');
+        openDevPanel();
+        return;
+    }
+
+    // 2) Пароль ученика
+    if (val === ACCESS_PASSWORD) {
+        localStorage.setItem(AUTH_KEY, 'granted');
+        const savedName = localStorage.getItem(PROFILE_KEY);
+        if (savedName) {
+            currentUser = savedName;
+            isAuthorized = true;
+            setProfileUI(savedName);
+            upsertProfile(savedName);
+            logEvent('auth', 'Вход в аккаунт', `Пользователь «${savedName}» вошёл по паролю`, savedName);
+            closeAuth();
+            startCourse();
+        } else {
+            showStep('profile');
+            setTimeout(() => nameInput.focus(), 100);
+        }
+    } else {
+        passwordError.textContent = '❌ Неверный пароль. Попробуйте снова.';
+        passwordInput.value = '';
+        passwordInput.focus();
+    }
+});
+
+passwordInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') passwordBtn.click();
+});
+
+nameBtn.addEventListener('click', () => {
+    const val = nameInput.value.trim();
+    if (val.length < 2) {
+        nameError.textContent = 'Имя должно содержать минимум 2 символа';
+        nameInput.focus();
+        return;
+    }
+    if (val.length > 40) {
+        nameError.textContent = 'Имя слишком длинное (макс. 40 символов)';
+        nameInput.focus();
+        return;
+    }
+    localStorage.setItem(PROFILE_KEY, val);
+    localStorage.setItem(AUTH_KEY, 'granted');
+    currentUser = val;
+    isAuthorized = true;
+    setProfileUI(val);
+    upsertProfile(val);
+    logEvent('auth', 'Создан новый профиль', `Имя: «${val}»`, val);
+    nameError.textContent = '';
+    closeAuth();
+    startCourse();
+    showToast(`Добро пожаловать, ${val}! 🎉`, 'success', 3000);
+});
+
+nameInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') nameBtn.click();
+});
+
+logoutBtn.addEventListener('click', () => {
+    if (!confirm('Выйти из профиля? Придётся снова ввести пароль.')) return;
+    logEvent('auth', 'Выход из аккаунта', `Пользователь «${currentUser}» вышел`, currentUser);
+    localStorage.removeItem(AUTH_KEY);
+    openAuth();
+});
+
+/* ============================================================
+   DEV PANEL LOGIC
+   ============================================================ */
+function openDevPanel() {
+    devPanel.classList.add('open');
+    renderDevPanel();
+}
+
+function closeDevPanel() {
+    devPanel.classList.remove('open');
+    isDevMode = false;
+    localStorage.removeItem(DEV_AUTH_KEY);
+    openAuth();
+}
+
+function renderDevPanel() {
+    if (!isDevMode) return;
+
+    const profiles = loadProfiles();
+    const log = loadDevLog();
+
+    // статистика
+    const totalProfiles = profiles.length;
+    const totalEvents = log.length;
+    const totalCompleted = profiles.reduce((s, p) => s + (p.progress || 0), 0);
+    const activeToday = profiles.filter(p => p.lastLogin && (Date.now() - p.lastLogin) < 86400000).length;
+
+    devStats.innerHTML = `
+        <div class="dev-stat">
+            <div class="dev-stat-label">Профилей</div>
+            <div class="dev-stat-value">${totalProfiles}</div>
+        </div>
+        <div class="dev-stat">
+            <div class="dev-stat-label">Событий в журнале</div>
+            <div class="dev-stat-value">${totalEvents}</div>
+        </div>
+        <div class="dev-stat">
+            <div class="dev-stat-label">Пройдено уроков (всего)</div>
+            <div class="dev-stat-value">${totalCompleted}</div>
+        </div>
+        <div class="dev-stat">
+            <div class="dev-stat-label">Активны за 24ч</div>
+            <div class="dev-stat-value">${activeToday}</div>
+        </div>
+    `;
+
+    // профили
+    devProfilesCount.textContent = totalProfiles;
+    if (!profiles.length) {
+        devProfilesTable.innerHTML = '<div class="dev-empty">Пока нет ни одного профиля</div>';
+    } else {
+        const sorted = [...profiles].sort((a, b) => (b.lastLogin || 0) - (a.lastLogin || 0));
+        let rows = '';
+        sorted.forEach(p => {
+            const created = p.created ? new Date(p.created).toLocaleString('ru-RU') : '—';
+            const last = p.lastLogin ? new Date(p.lastLogin).toLocaleString('ru-RU') : '—';
+            const progress = p.progress || 0;
+            const pct = Math.round((progress / TOTAL_LESSONS) * 100);
+            const badgeClass = pct === 100 ? 'ok' : (pct >= 50 ? 'warn' : '');
+            rows += `
+                <tr>
+                    <td><strong>${escapeHtml(p.name)}</strong></td>
+                    <td class="mono muted">${created}</td>
+                    <td class="mono muted">${last}</td>
+                    <td class="mono">${p.logins || 0}</td>
+                    <td><span class="badge ${badgeClass}">${progress}/${TOTAL_LESSONS} · ${pct}%</span></td>
+                    <td class="mono muted">${Array.isArray(p.completed) && p.completed.length ? p.completed.join(', ') : '—'}</td>
+                </tr>
+            `;
+        });
+        devProfilesTable.innerHTML = `
+            <div class="dev-table-wrap">
+                <table class="dev-table">
+                    <thead>
+                        <tr>
+                            <th>Имя</th>
+                            <th>Создан</th>
+                            <th>Последний вход</th>
+                            <th>Входов</th>
+                            <th>Прогресс</th>
+                            <th>Пройденные уроки</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            </div>
+        `;
+    }
+
+    // журнал
+    renderDevLog(log);
+}
+
+function renderDevLog(log) {
+    const search = (devLogSearch.value || '').trim().toLowerCase();
+    const typeFilter = devLogTypeFilter.value;
+    const limit = parseInt(devLogLimit.value, 10);
+
+    let filtered = log.filter(e => {
+        if (typeFilter !== 'all' && e.type !== typeFilter) return false;
+        if (!search) return true;
+        const hay = `${e.action} ${e.detail} ${e.user}`.toLowerCase();
+        return hay.includes(search);
+    });
+
+    // новые сверху
+    filtered = filtered.slice().reverse();
+    if (limit > 0) filtered = filtered.slice(0, limit);
+
+    devLogCount.textContent = filtered.length;
+
+    if (!filtered.length) {
+        devLogList.innerHTML = '<div class="dev-empty">Нет записей по фильтру</div>';
+        return;
+    }
+
+    let html = '<div style="border:1px solid var(--border-glass);border-radius:10px;overflow:hidden;">';
+    filtered.forEach(e => {
+        const date = new Date(e.ts);
+        const timeStr = date.toLocaleString('ru-RU');
+        const typeClass = `type-${e.type}`;
+        html += `
+            <div class="dev-log-row">
+                <div class="dev-log-time">${timeStr}</div>
+                <div class="dev-log-body">
+                    <span class="dev-log-type ${typeClass}">${e.type}</span>
+                    <span class="dev-log-action">${escapeHtml(e.action)}</span>
+                    <span style="color:var(--text-secondary);font-size:0.8rem;"> · ${escapeHtml(e.user)}</span>
+                    ${e.detail ? `<div class="dev-log-detail">${escapeHtml(e.detail)}</div>` : ''}
+                </div>
+            </div>
+        `;
+    });
+    html += '</div>';
+    devLogList.innerHTML = html;
+}
+
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+devRefreshBtn.addEventListener('click', renderDevPanel);
+
+devClearLogBtn.addEventListener('click', () => {
+    if (!confirm('Очистить весь журнал действий? Это необратимо.')) return;
+    saveDevLog([]);
+    logEvent('system', 'Журнал очищен', 'Разработчик очистил журнал', 'DEV');
+    renderDevPanel();
+    showToast('Журнал очищен', 'success');
+});
+
+devLogoutBtn.addEventListener('click', () => {
+    if (!confirm('Выйти из панели разработчика?')) return;
+    logEvent('system', 'Выход из панели разработчика', '', 'DEV');
+    closeDevPanel();
+});
+
+devLogSearch.addEventListener('input', () => renderDevLog(loadDevLog()));
+devLogTypeFilter.addEventListener('change', () => renderDevLog(loadDevLog()));
+devLogLimit.addEventListener('change', () => renderDevLog(loadDevLog()));
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(message, type = 'info', ms = 3000) {
+    const el = document.createElement('div');
+    el.className = `toast ${type === 'success' ? 'toast-success' : type === 'danger' ? 'toast-danger' : ''}`;
+    el.textContent = message;
+    toastContainer.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    setTimeout(() => {
+        el.classList.remove('show');
+        setTimeout(() => el.remove(), 300);
+    }, ms);
+}
+
+/* ============================================================
+   PROGRESS
+   ============================================================ */
+function saveProgress() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(completedLessons));
+    localStorage.setItem(ACH_KEY, JSON.stringify(achievements));
+    updateProgressUI();
+    renderSidebar();
+    updateProfileProgress();
+}
+
+function updateProgressUI() {
+    const count = completedLessons.length;
+    const percent = Math.round((count / TOTAL_LESSONS) * 100);
+    progressPercent.textContent = `${percent}% (${count}/${TOTAL_LESSONS})`;
+    progressBarFill.style.width = `${percent}%`;
+    certSidebarBtn.classList.toggle('visible', count === TOTAL_LESSONS);
+}
+
+function checkAchievements() {
+    const unlocked = [];
+    const has = key => achievements.includes(key);
+    if (completedLessons.length >= 1 && !has('first')) { achievements.push('first'); unlocked.push('Первый шаг'); }
+    if (completedLessons.length >= 5 && !has('five')) { achievements.push('five'); unlocked.push('Половина пути'); }
+    if (completedLessons.length >= 10 && !has('ten')) { achievements.push('ten'); unlocked.push('Мастер'); }
+    if ([1, 2, 3].every(id => completedLessons.includes(id)) && !has('start')) {
+        achievements.push('start'); unlocked.push('Стартовый блок');
+    }
+    return unlocked;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+function renderSidebar() {
+    navList.innerHTML = '';
+    lessonsData.forEach(lesson => {
+        const isCompleted = completedLessons.includes(lesson.id);
+        const isActive = lesson.id === currentLessonId;
+        const isLocked = lesson.id > 1 && !completedLessons.includes(lesson.id - 1);
+
+        const li = document.createElement('li');
+        li.className = `nav-item ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''} ${isLocked ? 'locked' : ''}`;
+        li.innerHTML = `
+            <span class="nav-num">${isLocked ? '🔒' : (isCompleted ? '✓' : String(lesson.id).padStart(2, '0'))}</span>
+            <span class="nav-title"></span>
+        `;
+        li.querySelector('.nav-title').textContent = lesson.title;
+        li.addEventListener('click', () => {
+            if (isLocked) {
+                showToast(`🔒 Урок ${lesson.id} закрыт. Сначала пройдите урок ${lesson.id - 1}.`, 'info', 3500);
+                return;
+            }
+            selectLesson(lesson.id);
+            closeMobileMenu();
+        });
+        navList.appendChild(li);
+    });
+}
+
+/* ============================================================
+   TIMER
+   ============================================================ */
+function startTimer() {
+    if (lessonTimer) clearInterval(lessonTimer);
+    lessonSeconds = 0;
+    const badge = document.getElementById('timerBadge');
+    if (badge) badge.textContent = '⏱ 00:00';
+    lessonTimer = setInterval(() => {
+        lessonSeconds++;
+        const m = String(Math.floor(lessonSeconds / 60)).padStart(2, '0');
+        const s = String(lessonSeconds % 60).padStart(2, '0');
+        const currentBadge = document.getElementById('timerBadge');
+        if (currentBadge) currentBadge.textContent = `⏱ ${m}:${s}`;
+    }, 1000);
+}
+
+/* ============================================================
+   LESSON
+   ============================================================ */
+function startCourse() {
+    updateProgressUI();
+    renderSidebar();
+    selectLesson(currentLessonId);
+}
+
+function selectLesson(id) {
+    if (!isAuthorized) return;
+
+    let lesson = lessonsData.find(l => l.id === id);
+    if (!lesson) { id = 1; lesson = lessonsData[0]; }
+    if (id > 1 && !completedLessons.includes(id - 1)) {
+        showToast(`🔒 Урок ${id} закрыт. Сначала пройдите урок ${id - 1}.`, 'info', 3500);
+        return;
+    }
+
+    const prevLessonId = currentLessonId;
+    currentLessonId = id;
+    localStorage.setItem(LAST_KEY, id);
+    if (prevLessonId !== id) {
+        logEvent('lesson', 'Открыт урок', `Урок ${id}: ${lesson.title}`, currentUser);
+    }
+
+    const target = lessonsData.find(l => l.id === id);
+    const isCompleted = completedLessons.includes(id);
+    const hasPrev = id > 1;
+    const isPrevCompleted = id === 1 || completedLessons.includes(id - 1);
+    const canGoNext = isCompleted && id < TOTAL_LESSONS;
+
+    lessonView.innerHTML = `
+        <div class="lesson-meta">
+            <span class="tag">МОДУЛЬ ${String(target.id).padStart(2, '0')} / ${TOTAL_LESSONS}</span>
+            <span class="tag">${target.level}</span>
+            <span class="tag">${target.duration}</span>
+        </div>
+        <h1 class="lesson-title"></h1>
+        <div class="timer-badge" id="timerBadge">⏱ 00:00</div>
+        <article class="article-body"></article>
+        <div class="lesson-actions">
+            <button class="btn-nav" id="prevBtn" ${!hasPrev || !isPrevCompleted ? 'disabled' : ''}>← Предыдущий</button>
+            <button class="btn-complete ${isCompleted ? 'completed' : ''}" id="mainCompleteBtn">${isCompleted ? '✓ Урок пройден' : 'Отметить пройденным'}</button>
+            <button class="btn-nav" id="nextBtn" ${!canGoNext ? 'disabled' : ''}>Следующий →</button>
+        </div>
+    `;
+    lessonView.querySelector('.lesson-title').textContent = target.title;
+    lessonView.querySelector('.article-body').innerHTML = target.content;
+
+    lessonView.classList.remove('lesson-container');
+    void lessonView.offsetWidth;
+    lessonView.classList.add('lesson-container');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderSidebar();
+    initReveal();
+    initQuiz();
+    initCopyButtons();
+    initPromptCollapse();
+    initToolCardHover();
+    startTimer();
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const mainBtn = document.getElementById('mainCompleteBtn');
+
+    if (prevBtn) prevBtn.addEventListener('click', () => selectLesson(id - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => selectLesson(id + 1));
+    if (mainBtn) mainBtn.addEventListener('click', () => toggleComplete(id));
+
+    stickyCompleteBtn.textContent = isCompleted ? '✓ Урок пройден' : 'Отметить пройденным';
+    stickyCompleteBtn.onclick = () => toggleComplete(id);
+
+    const certBtn = document.getElementById('certBtn');
+    if (certBtn) {
+        certBtn.disabled = completedLessons.length < TOTAL_LESSONS;
+        certBtn.onclick = openCertModal;
+    }
+}
+
+function toggleComplete(id) {
+    if (completedLessons.includes(id)) {
+        const hasLaterCompleted = completedLessons.some(x => x > id);
+        if (hasLaterCompleted) {
+            showToast('Нельзя снять галочку: после этого урока уже есть пройденные.', 'info', 4000);
+            return;
+        }
+        completedLessons = completedLessons.filter(x => x !== id);
+        logEvent('progress', 'Урок отменён', `Урок ${id} снят с пройденных`, currentUser);
+    } else {
+        if (!completedLessons.includes(id)) completedLessons.push(id);
+        completedLessons.sort((a, b) => a - b);
+        logEvent('progress', 'Урок пройден', `Урок ${id} отмечен пройденным`, currentUser);
+        const unlocked = checkAchievements();
+        if (unlocked.length) {
+            setTimeout(() => showToast(`🏆 Достижение: ${unlocked.join(', ')}`, 'success', 3500), 300);
+        }
+    }
+    saveProgress();
+    selectLesson(id);
+}
+
+/* ============================================================
+   REVEAL
+   ============================================================ */
+function initReveal() {
+    if (revealObserver) revealObserver.disconnect();
+    revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                revealObserver.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    lessonView.querySelectorAll('h2, h3, p, ul, ol, .glass-card, .tools-grid, .pipeline, .prompt-box, .quiz-block, .homework-block, .video-placeholder')
+        .forEach(el => {
+            el.classList.add('reveal');
+            revealObserver.observe(el);
+        });
+}
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+function initQuiz() {
+    document.querySelectorAll('.quiz-question').forEach(q => {
+        if (q.classList.contains('answered')) return;
+        const correct = parseInt(q.dataset.correct, 10);
+        const options = q.querySelectorAll('.quiz-option');
+        options.forEach(opt => {
+            opt.addEventListener('click', () => {
+                if (q.classList.contains('answered')) return;
+                q.classList.add('answered');
+                const idx = parseInt(opt.dataset.idx, 10);
+                options.forEach(o => {
+                    o.classList.add('disabled');
+                    o.setAttribute('aria-pressed', 'false');
+                });
+                if (idx === correct) {
+                    opt.classList.add('correct');
+                    opt.setAttribute('aria-pressed', 'true');
+                } else {
+                    opt.classList.add('wrong');
+                    options[correct].classList.add('correct');
+                    options[correct].setAttribute('aria-pressed', 'true');
+                }
+            });
+        });
+    });
+}
+
+/* ============================================================
+   CLIPBOARD
+   ============================================================ */
+async function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true; }
+        catch {}
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch {}
+    ta.remove();
+    return ok;
+}
+
+function initCopyButtons() {
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.onclick = async () => {
+            const box = btn.closest('.prompt-box');
+            const text = box.querySelector('.prompt-content').innerText;
+            const ok = await copyToClipboard(text);
+            if (!ok) { showToast('Не удалось скопировать', 'info'); return; }
+            const orig = btn.innerHTML;
+            btn.innerHTML = '✓ Скопировано';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.innerHTML = orig;
+                btn.classList.remove('copied');
+            }, 2000);
+        };
+    });
+}
+
+function initPromptCollapse() {
+    document.querySelectorAll('.prompt-collapse').forEach(btn => {
+        btn.onclick = () => {
+            const content = btn.closest('.prompt-box').querySelector('.prompt-content');
+            content.classList.toggle('expanded');
+            btn.textContent = content.classList.contains('expanded') ? '▲ Свернуть' : '▼ Развернуть полностью';
+        };
+    });
+}
+
+function initToolCardHover() {
+    document.querySelectorAll('.tool-card').forEach(card => {
+        card.onmousemove = e => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        };
+    });
+}
+
+/* ============================================================
+   CERTIFICATE
+   ============================================================ */
+function openCertModal() {
+    if (completedLessons.length < TOTAL_LESSONS) {
+        showToast('Сертификат доступен после прохождения всех уроков.', 'info', 3500);
+        return;
+    }
+    certNameInput.value = currentUser || localStorage.getItem(PROFILE_KEY) || '';
+    certModal.classList.add('open');
+    setTimeout(() => certNameInput.focus(), 50);
+}
+
+function closeCertModal() {
+    certModal.classList.remove('open');
+}
+
+function sanitizeFilename(name) {
+    return (name || 'student')
+        .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_')
+        .replace(/^\.+/, '_')
+        .slice(0, 60)
+        .trim() || 'student';
+}
+
+async function generateCertificate() {
+    const rawName = (certNameInput.value || '').trim();
+    if (!rawName) {
+        showToast('Введите имя', 'info');
+        certNameInput.focus();
+        return;
+    }
+    const name = rawName.slice(0, 60);
+    closeCertModal();
+
+    if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch {}
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200; canvas.height = 800;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#0d1117';
+    ctx.fillRect(0, 0, 1200, 800);
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(40, 40, 1120, 720);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 56px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('СЕРТИФИКАТ', 600, 200);
+
+    ctx.font = '28px Inter, sans-serif';
+    ctx.fillStyle = '#8b949e';
+    ctx.fillText('VIBE CODING 2026', 600, 260);
+
+    ctx.font = 'bold 44px Inter, sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(name, 600, 380);
+
+    ctx.font = '24px Inter, sans-serif';
+    ctx.fillStyle = '#c9d1d9';
+    ctx.fillText('успешно завершил(а) курс по созданию', 600, 470);
+    ctx.fillText('IT-продуктов с помощью ИИ', 600, 510);
+
+    ctx.font = '20px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#8b949e';
+    ctx.fillText(new Date().toLocaleDateString('ru-RU'), 600, 680);
+
+    const link = document.createElement('a');
+    link.download = `certificate-${sanitizeFilename(name)}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+
+    logEvent('cert', 'Скачан сертификат', `Имя на сертификате: «${name}»`, currentUser);
+}
+
+certCancelBtn.addEventListener('click', closeCertModal);
+certConfirmBtn.addEventListener('click', generateCertificate);
+certNameInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); generateCertificate(); }
+    if (e.key === 'Escape') closeCertModal();
+});
+certModal.addEventListener('click', e => {
+    if (e.target === certModal) closeCertModal();
+});
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && certModal.classList.contains('open')) closeCertModal();
+});
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+function openMobileMenu() {
+    sidebar.classList.add('open');
+    overlay.classList.add('open');
+}
+function closeMobileMenu() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+}
+burgerBtn.addEventListener('click', () => {
+    sidebar.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
+});
+overlay.addEventListener('click', closeMobileMenu);
+
+/* ============================================================
+   RESET
+   ============================================================ */
+resetProgressBtn.addEventListener('click', () => {
+    if (!confirm('Сбросить весь прогресс?')) return;
+    completedLessons = [];
+    achievements = [];
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(ACH_KEY);
+    localStorage.removeItem(LAST_KEY);
+    logEvent('system', 'Сброс прогресса', `Прогресс пользователя «${currentUser}» сброшен`, currentUser);
+    saveProgress();
+    selectLesson(1);
+    showToast('Прогресс сброшен', 'success');
+});
+
+continueBtn.addEventListener('click', () => {
+    selectLesson(currentLessonId);
+    closeMobileMenu();
+});
+
+/* ============================================================
+   THEME
+   ============================================================ */
+const savedTheme = localStorage.getItem(THEME_KEY);
+if (savedTheme === 'light') {
+    document.body.classList.add('light-theme');
+    themeToggle.textContent = '☀️';
+} else {
+    themeToggle.textContent = '🌙';
+}
+
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-theme');
+    const isLight = document.body.classList.contains('light-theme');
+    localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
+    themeToggle.textContent = isLight ? '☀️' : '🌙';
+});
+
+/* ============================================================
+   SCROLL TOP
+   ============================================================ */
+let scrollRafPending = false;
+window.addEventListener('scroll', () => {
+    if (scrollRafPending) return;
+    scrollRafPending = true;
+    requestAnimationFrame(() => {
+        scrollTopBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+        scrollRafPending = false;
+    });
+}, { passive: true });
+
+scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ============================================================
+   CROSS-TAB SYNC
+   ============================================================ */
+window.addEventListener('storage', e => {
+    if (e.key === STORAGE_KEY) {
+        completedLessons = normalizeCompleted(JSON.parse(e.newValue || '[]'));
+        updateProgressUI();
+        renderSidebar();
+    }
+    if (e.key === ACH_KEY) {
+        achievements = normalizeAchievements(JSON.parse(e.newValue || '[]'));
+    }
+    if (e.key === THEME_KEY) {
+        const isLight = e.newValue === 'light';
+        document.body.classList.toggle('light-theme', isLight);
+        themeToggle.textContent = isLight ? '☀️' : '🌙';
+    }
+    if (e.key === DEVLOG_KEY && isDevMode) {
+        renderDevPanel();
+    }
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+updateProgressUI();
+
+// Проверяем: если разработчик уже авторизован — сразу в панель
+if (localStorage.getItem(DEV_AUTH_KEY) === 'granted') {
+    // авто-вход в дев-панель не делаем ради безопасности,
+    // но если открыто — сбрасываем
+    localStorage.removeItem(DEV_AUTH_KEY);
+}
+
+// Если ученик уже авторизован — сразу в курс
+if (localStorage.getItem(AUTH_KEY) === 'granted' && localStorage.getItem(PROFILE_KEY)) {
+    currentUser = localStorage.getItem(PROFILE_KEY);
+    isAuthorized = true;
+    setProfileUI(currentUser);
+    closeAuth();
+    startCourse();
+} else {
+    openAuth();
+}
+</script>
+</body>
+  </html>
